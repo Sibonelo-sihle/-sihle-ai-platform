@@ -1,0 +1,52 @@
+# Sihle AI Platform
+
+Personal AI OS web platform with a command center, trading dashboard, and backend API.
+
+## Local development
+
+1. Install dependencies:
+```bash
+npm install
+```
+2. Create a local environment file:
+```bash
+copy .env.example .env
+```
+3. Edit `.env` and set your `GEMINI_API_KEY`. To use the real API, set:
+```env
+AI_USE_MOCK=false
+```
+4. Start the server:
+```bash
+npm run dev
+```
+5. Open the app:
+- `http://localhost:3000`
+- `http://localhost:3000/dashboard`
+
+## Docker
+
+Build locally:
+```bash
+docker build -t sihle-ai-platform .
+```
+Run the container:
+```bash
+docker run -p 3000:3000 --env-file .env sihle-ai-platform
+```
+
+## GitHub CI / Docker Hub
+
+A GitHub Actions workflow is configured at `.github/workflows/ci.yml`.
+
+To publish a Docker image, set these repository secrets:
+- `DOCKERHUB_USERNAME`
+- `DOCKERHUB_TOKEN`
+- `DOCKERHUB_REPOSITORY` (e.g. `yourname/sihle-ai-platform`)
+
+Then push to `main` or `master`.
+
+## Notes
+
+- Do not commit `.env`; it is ignored by `.gitignore`.
+- The app will use local mock AI replies if `AI_USE_MOCK=true`.

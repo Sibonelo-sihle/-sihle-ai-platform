@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sihle AI - Strategic Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="starfield"></div>
+    <div class="app-container">
+        <aside class="sidebar">
+            <div class="brand-mark">
+                <span>SIHLE</span>
+                <span>AI</span>
+                <small>OS</small>
+            </div>
+            <p class="brand-line">Strategic Metrics • Unique gloss matrix</p>
+            <nav class="nav-links">
+                <a href="/">AI Command Terminal</a>
+                <a href="/dashboard" class="active">Strategic Dashboard</a>
+            </nav>
+            <div class="sidebar-footer">Data ingestion, memory, and execution audit ready</div>
+        </aside>
+
+        <main class="main-workspace">
+            <header class="header-bar">
+                <div>
+                    <div class="section-label">Operational Matrix View</div>
+                    <h1>Mission Control Dashboard</h1>
+                </div>
+            </header>
+
+            <section class="dashboard-grid">
+                <div class="glass-card">
+                    <h3>Strategic Memory Board</h3>
+                    <p class="card-intro">Save goals and active drives to keep your AI aligned with long-term objectives.</p>
+                    <div class="form-group split-row">
+                        <input type="text" id="memory-input" placeholder="Add active core driver...">
+                        <button class="btn-core primary" id="save-memory-btn">Add Goal</button>
+                    </div>
+                    <ul id="memory-list" class="dashboard-list"></ul>
+                </div>
+
+                <div class="glass-card">
+                    <h3>Market Execution Desk</h3>
+                    <p class="card-intro">Log trades and maintain a clean execution journal for review.</p>
+                    <form id="trade-form" class="form-group">
+                        <input type="text" id="trade-asset" placeholder="Asset Class (e.g. BTC/USD)" required>
+                        <div class="form-group split-row">
+                            <select id="trade-type">
+                            <option value="BUY">LONG / BUY</option>
+                            <option value="SELL">SHORT / SELL</option>
+                            </select>
+                            <select id="trade-currency" aria-label="Currency selector">
+                                <option value="ZAR">Rands (R)</option>
+                                <option value="USD">Dollars ($)</option>
+                            </select>
+                        </div>
+                        <input type="number" id="trade-rr" step="0.1" placeholder="Target Risk Multiplier (R:R)" required>
+                        <button class="btn-core primary">Log Position</button>
+                    </form>
+                    <div id="trade-logs" class="dashboard-list"></div>
+                    <div class="glass-card" style="margin-top:18px;">
+                        <h4>Progress Chart</h4>
+                        <canvas id="progress-chart" height="100"></canvas>
+                    </div>
+                </div>
+
+                <div class="glass-card">
+                    <h3>Logistics Operation Node</h3>
+                    <p class="card-intro">Track route vectors, fuel spend, and efficiency for everyday operations.</p>
+                    <form id="logistics-form" class="form-group">
+                        <input type="text" id="log-route" placeholder="Route Vector ID" required>
+                        <input type="number" id="log-fuel" placeholder="Fuel Expenses Allocation" required>
+                        <input type="number" id="log-eff" step="0.01" placeholder="Efficiency Index" required>
+                        <button class="btn-core primary">Commit Fleet Entry</button>
+                    </form>
+                    <div id="logistics-logs" class="dashboard-list"></div>
+                </div>
+            </section>
+        </main>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="js/dashboard.js"></script>
+</body>
+</html>

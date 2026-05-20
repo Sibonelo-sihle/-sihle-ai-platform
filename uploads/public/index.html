@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sihle AI - Nova Command Center</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="starfield"></div>
+    <div class="app-container">
+        <aside class="sidebar">
+            <div class="brand-mark">
+                <span>SIHLE</span>
+                <span>AI</span>
+                <small>OS</small>
+            </div>
+            <p class="brand-line">Nova Command Center • Unique gloss launch deck</p>
+            <nav class="nav-links">
+                <a href="/" class="active">AI Command Terminal</a>
+                <a href="/dashboard">Strategic Dashboard</a>
+            </nav>
+            <div class="sidebar-footer">Runtime Target: Local Engine · Cosmic launch sequence ready</div>
+        </aside>
+
+        <main class="main-workspace">
+            <header class="header-bar">
+                <div>
+                    <div class="section-label">Workspace Engine</div>
+                    <h1 id="current-agent-tag">General Strategy</h1>
+                </div>
+                <div class="agent-selector-wrap">
+                    <label for="agent-selector">Agent Profile</label>
+                    <select id="agent-selector">
+                        <option value="general">Strategic Core Agent</option>
+                        <option value="coding">Software Architecture Agent</option>
+                        <option value="trading">Market Intelligence Agent</option>
+                        <option value="logistics">Supply-Chain Logistics Agent</option>
+                        <option value="business">Venture Scale Agent</option>
+                    </select>
+                </div>
+            </header>
+
+            <section class="status-panel">
+                <div class="glass-card hero-card">
+                    <h2>Nova Launch Ready</h2>
+                    <p>Welcome to the Sihle AI command terminal. Send your strategy, trade thesis, or task request and the AI will return polished guidance with unique clarity.</p>
+                </div>
+                <div class="glass-card hero-card compact">
+                    <h3>Star Start</h3>
+                    <p>Begin with a prompt like: <span class="code-snippet">Map my daily priorities into three execution tasks.</span></p>
+                </div>
+            </section>
+
+            <section class="chat-window" id="chat-stream-box">
+                <div class="msg-bubble assistant">System online. Initialized Core Strategy protocols and starfield convergence. Provide dynamic prompt matrix.</div>
+            </section>
+
+            <section class="input-dock">
+                <input type="file" id="file-ingestor" accept=".txt,.json,.csv" hidden>
+                <button class="btn-core secondary" id="ingest-btn">📁 Ingest Asset</button>
+                <button class="btn-core secondary" id="voice-trigger">🎙️ Voice</button>
+                <input type="text" id="user-input-field" placeholder="Enter your command, goal, or briefing…">
+                <button class="btn-core primary" id="transmit-btn">Execute</button>
+            </section>
+        </main>
+    </div>
+    <script src="js/chat.js"></script>
+</body>
+</html>
