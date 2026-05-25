@@ -35,14 +35,16 @@ Run the container:
 docker run -p 3000:3000 --env-file .env sihle-ai-platform
 ```
 
-## GitHub CI / Docker Hub
+## GitHub CI / Docker Hub / GHCR
 
 A GitHub Actions workflow is configured at `.github/workflows/ci.yml`.
 
-To publish a Docker image, set these repository secrets:
+To publish a Docker image to Docker Hub, set these repository secrets:
 - `DOCKERHUB_USERNAME`
 - `DOCKERHUB_TOKEN`
 - `DOCKERHUB_REPOSITORY` (e.g. `yourname/sihle-ai-platform`)
+
+If you cannot create a Docker Hub repo, the workflow will also push to GitHub Container Registry automatically using `GITHUB_TOKEN`.
 
 Then push to `main` or `master`.
 
