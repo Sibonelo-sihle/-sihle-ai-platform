@@ -35,6 +35,19 @@ Run the container:
 docker run -p 3000:3000 --env-file .env sihle-ai-platform
 ```
 
+## Docker Compose
+
+Run the app with Docker Compose:
+```bash
+docker compose up --build
+```
+
+This will:
+- build the app image from `Dockerfile`
+- expose port `3000`
+- mount `uploads` and `sihle_memory.db` for persistent storage
+- load environment variables from `.env`
+
 ## GitHub CI / Docker Hub / GHCR
 
 A GitHub Actions workflow is configured at `.github/workflows/ci.yml`.

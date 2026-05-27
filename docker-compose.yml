@@ -1,0 +1,15 @@
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: sihle-ai-platform:latest
+    ports:
+      - "3000:3000"
+    environment:
+      - NODE_ENV=production
+      - PORT=3000
+    volumes:
+      - ./uploads:/usr/src/app/uploads
+      - ./sihle_memory.db:/usr/src/app/sihle_memory.db
+    restart: unless-stopped
