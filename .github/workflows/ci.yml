@@ -19,6 +19,16 @@ steps:
     uses: actions/setup-node@v5
     with:
       node-version: 20
+<<<<<<< HEAD
+
+  - name: Install dependencies
+    run: npm ci
+
+  - name: Build app
+    run: npm run build
+```
+=======
+>>>>>>> 01d0a29168cef412066acb599e4919bf16dad7e3
 
   - name: Install dependencies
     run: npm ci
