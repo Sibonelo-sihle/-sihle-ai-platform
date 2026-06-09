@@ -1,0 +1,53 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: sihle-ai-platform
+  labels:
+    app: sihle-ai-platform
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: sihle-ai-platform
+  template:
+    metadata:
+      labels:
+        app: sihle-ai-platform
+    spec:
+      containers:
+      - name: sihle-ai-app
+        image: sihle-ai-platform:latest
+        imagePullPolicy: Always
+        ports:
+        - containerPort: 3000
+          name: http
+        env:
+        - name: NODE_ENV
+          value: "production"
+        - name: PORT
+          value: "3000"
+        livenessProbe:
+          httpGet:
+            path: /
+            port: 3000
+          initialDelaySeconds: 30
+          periodSeconds: 10
+        readinessProbe:
+          httpGet:
+            path: /
+            port: 3000
+          initialDelaySeconds: 10
+          periodSeconds: 5
+        resources:
+          requests:
+            memory: "256Mi"
+            cpu: "250m"
+          limits:
+            memory: "512Mi"
+            cpu: "500m"
+        volumeMounts:
+        - name: uploads
+          mountPath: /usr/src/app/uploads
+      volumes:
+      - name: uploads
+        emptyDir: {}
