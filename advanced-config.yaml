@@ -1,0 +1,88 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: sihle-ai-config
+  namespace: sihle-ai
+data:
+  NODE_ENV: "production"
+  PORT: "3000"
+  LOG_LEVEL: "info"
+  MAX_UPLOAD_SIZE: "100mb"
+  API_TIMEOUT: "30000"
+
+---
+
+apiVersion: v1
+kind: Secret
+metadata:
+  name: sihle-ai-secrets
+  namespace: sihle-ai
+type: Opaque
+stringData:
+  # Add your secrets here - base64 encoded or use stringData
+  DATABASE_PASSWORD: "change-me"
+  API_KEY: "change-me"
+
+---
+
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: sihle-ai-network-policy
+  namespace: sihle-ai
+spec:
+  podSelector:
+    matchLabels:
+      app: sihle-ai-platform
+  policyTypes:
+  - Ingress
+  - Egress
+  ingress:
+  - from:
+    - namespaceSelector:
+        matchLabels:
+          name: ingress-nginx
+    ports:
+    - protocol: TCP
+      port: 3000
+  egress:
+  - to:
+    - namespaceSelector: {}
+    ports:
+    - protocol: TCP
+      port: 53  # DNS
+    - protocol: UDP
+      port: 53  # DNS
+  - to:
+    - podSelector: {}
+    ports:
+    - protocol: TCP
+      port: 3000
+
+---
+
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  name: sihle-ai-pdb
+  namespace: sihle-ai
+spec:
+  minAvailable: 1
+  selector:
+    matchLabels:
+      app: sihle-ai-platform
+
+---
+
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: sihle-ai-uploads
+  namespace: sihle-ai
+spec:
+  accessModes:
+    - ReadWriteOnce
+  resources:
+    requests:
+      storage: 10Gi
+  storageClassName: standard
